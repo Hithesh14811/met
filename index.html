@@ -70,6 +70,7 @@ a { color: inherit; }
 .btn.primary:hover { background: #ee6036; }
 .btn.sm { height: 38px; padding: 0 14px; font-size: 13px; box-shadow: 2px 2px 0 var(--ink); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.in-app .get-app { display: none; } /* already inside the Android app */
 
 /* ---------- hero ---------- */
 .hero { padding: 56px 0 40px; }
@@ -263,7 +264,7 @@ footer .wrap { border-top: 1px dashed rgba(246, 244, 236, .2); padding-top: 18px
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js'); if (window.AndroidApp) document.documentElement.classList.add('in-app');</script>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -308,6 +309,10 @@ footer .wrap { border-top: 1px dashed rgba(246, 244, 236, .2); padding-top: 18px
           Open the calculator
         </a>
         <a class="btn" href="#how">See how it works</a>
+        <a class="btn get-app" href="downloads/Metelegram.apk" download="Metelegram.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Android app
+        </a>
       </div>
       <div class="note"><span>No internet needed</span><span>Single file</span><span>Matches the hand-worked sheet</span></div>
     </div>

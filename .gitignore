@@ -1,0 +1,4 @@
+# Android app build output and the private signing key (back the key up, never commit it)
+android/build/
+android/signing/
+android/dist/

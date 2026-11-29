@@ -46,6 +46,8 @@ It works through every serial of the paper **Met Observation Form**, **Form A** 
 
 To see a finished example first, use **Load sample → Ex Area · Form B**.
 
+On an Android phone, tap **Android app** on the home page to download `Metelegram.apk`, then open it to install. Android will ask you to allow installs from that app (Chrome, Files, WhatsApp), and Play Protect may ask you to confirm because the app is not from the Play Store. The app has both pages built in and works with no internet.
+
 ---
 
 ## 2. Files in this folder
@@ -56,6 +58,8 @@ To see a finished example first, use **Load sample → Ex Area · Form B**.
 | `met-telegram-calculator.html` | The calculator itself. All Jammu tables and the logo are built into this one file |
 | `tools/update_reference_data.py` | Reloads the tables from the Excel workbook if it is ever revised |
 | `assets/63-fd-regt-logo.png` | The 63 Field Regiment crest with a transparent background. Both pages already have it built in; this copy is for reuse |
+| `downloads/Metelegram.apk` | The Android app, downloaded by the **Android app** button on the home page |
+| `android/` | Source for the Android app and `build.py`, which rebuilds the APK from the two pages |
 | `README.md` | This guide |
 
 To move the app to another computer, copying `met-telegram-calculator.html` alone is enough.
@@ -609,6 +613,14 @@ python tools/update_reference_data.py "C:\path\to\Jammu Extract Printout.xlsx"
 ```
 
 The script first checks that every sheet has the expected layout and that overlapping time slots (1000, 1800, 0200) agree. Then it rewrites the data block. You need Python with `openpyxl` installed.
+
+The Android app carries its own copy of the pages, so rebuild it after any change. First raise `VERSION_CODE` (and `VERSION_NAME`) at the top of `android/build.py` so phones accept it as an update, then run:
+
+```powershell
+python android/build.py
+```
+
+It refreshes `downloads/Metelegram.apk`; commit and push to publish it. The build needs JDK 17 and the Android SDK (set up under `%LOCALAPPDATA%\Android`) and the signing key in `android/signing/`. That folder is kept out of git; keep it backed up, because updates must be signed with the same key or phones have to uninstall the old app first.
 
 ---
 
